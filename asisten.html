@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0f4f52">
+<title>Asisten Kerja Delivery</title>
+<style>
+:root{--tua:#0f4f52;--teal:#17777a;--muda:#d9efee;--latar:#f1f7f6;--kartu:#fff;--teks:#143436;--redup:#52696b;--garis:#cfe0df;--emas:#b98a2f;--emasmuda:#fbf3df;--ok:#1d7a4b;--okm:#e0f3e8;--bad:#b23a2e;--badm:#fce8e5}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--latar);color:var(--teks);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,a.b{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+header{background:var(--tua);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--emas)}
+header>div,main,nav>div{max-width:640px;margin:auto}
+header>div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header b{font-size:18px;display:block;line-height:1.25}header small{color:#cfe8e7;font-size:14px}
+.ik{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-size:15px}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h2{font-size:21px;line-height:1.3;margin:0 0 4px}h3{font-size:17px;margin:22px 0 8px}p{margin:0 0 10px}.r{color:var(--redup);font-size:15px}
+.k{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
+.k.putus{background:var(--emasmuda);border-color:#e3cc93}.k.utama{border:2px solid var(--teal)}
+.k h4{margin:0 0 2px;font-size:18px;line-height:1.3}.k ul,.k ol{margin:6px 0 0;padding-left:20px}.k li{margin-bottom:5px}
+.brs{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.t{font-size:14px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap;background:var(--muda);color:var(--tua)}
+.t.ok{background:var(--okm);color:var(--ok)}.t.bad{background:var(--badm);color:var(--bad)}.t.em{background:var(--emasmuda);color:#7a5610}
+.a4{display:grid;grid-template-columns:repeat(4,1fr);background:var(--kartu);border:1px solid var(--garis);border-radius:14px;margin-bottom:10px;text-align:center}
+.a4 div{padding:12px 4px}.a4 div+div{border-left:1px solid var(--garis)}.a4 b{display:block;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}.a4 span{font-size:14px;color:var(--redup)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--teal);background:#fff;color:var(--tua);font-weight:600;text-decoration:none;text-align:center}
+.b.p{background:var(--teal);color:#fff}.b.l{width:100%}.tb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tb .b{flex:1 1 130px}
+.pil{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.pil button{min-height:44px;border-radius:99px;border:1px solid var(--garis);background:#fff;color:var(--teks);padding:0 15px;font-size:15px}.pil button[aria-pressed=true]{background:var(--tua);color:#fff;border-color:var(--tua)}
+label{display:block;font-weight:600;margin:12px 0 5px}input{width:100%;min-height:50px;border:1px solid #8fb0af;border-radius:12px;padding:8px 14px;background:#fff;color:var(--teks)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom);z-index:5}nav>div{display:flex}
+nav button{flex:1;min-height:60px;border:0;background:none;color:var(--redup);font-size:15px;border-top:3px solid transparent}nav button[aria-current=page]{color:var(--tua);font-weight:700;border-top-color:var(--emas)}
+.bar{height:8px;border-radius:9px;background:var(--muda);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--teal)}
+.wr{background:var(--badm);color:#7d241b;border-radius:12px;padding:10px 14px;margin-bottom:12px}.demo{background:var(--emasmuda);color:#684908}
+.ch{border-radius:16px;padding:11px 14px;margin-bottom:10px;max-width:90%;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--garis)}.ch.s{margin-left:auto;background:var(--tua);color:#fff}
+form.ty{display:flex;gap:8px;margin-top:10px}#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));margin:auto;max-width:480px;background:#102c2e;color:#fff;border-radius:12px;padding:12px 16px;z-index:9;text-align:center}
+</style></head><body>
+<header><div><div><b id="jdl">Asisten Kerja Delivery</b><small id="sub"></small></div><button class="ik" id="atur" data-a="atur" hidden>Atur</button></div></header>
+<main id="isi"></main><nav id="nav" hidden><div></div></nav><div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),KS='asistenDelivery.v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={url:'',pin:'',data:null};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KS)||'{}'))}catch(e){}
+const simpan=()=>{try{localStorage.setItem(KS,JSON.stringify(S))}catch(e){}};
+let D=S.data,demo=false,tab='',saring='hariini',cari='',chat=[],err='',muat=false,usulUrl='';
+const urlOk=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u);
+const geser=(s,n)=>{const p=s.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)};
+const kini=()=>{const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),g=t=>f.find(x=>x.type===t).value;return{hari:`${g('year')}-${g('month')}-${g('day')}`,mnt:+g('hour')*60+ +g('minute'),jam:g('hour')+'.'+g('minute')}};
+const fT=(s,p)=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',day:'numeric',month:p?'short':'long',...(p?{}:{weekday:'long',year:'numeric'})}).format(new Date(s+'T00:00:00Z'));
+const mnt=j=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(j||'');return m?+m[1]*60+ +m[2]:null};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)};
+
+/* ---------- data ---------- */
+const st=o=>o.status||'menunggu',buka=o=>st(o)==='menunggu',adaSopir=o=>!!(o.sopirId||(o.sopir&&!/tidak dikenal/i.test(o.sopir)));
+const nmS=o=>adaSopir(o)?o.sopir:'Belum ada sopir',nmP=o=>o.pelanggan||'Tanpa nama';
+function tahap(o){const s=st(o);
+  if(s==='diterima')return['Selesai','ok'];if(s==='sebagian')return['Diterima sebagian','em'];if(s==='gagal')return['Gagal kirim','bad'];if(s!=='menunggu')return[s,''];
+  if(o.tiba)return['Tiba di lokasi',''];if(o.jamMenuju)return['Menuju lokasi',''];if(o.jamDiterima)return['Diterima sopir',''];
+  if(!adaSopir(o))return['Belum ada sopir','em'];if(o.jamDikirim)return['Menunggu sopir','em'];return['Menunggu','']}
+const urut=(a,b)=>(a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:0)||(+a.rit||1)-(+b.rit||1)||(+a.urutan||999)-(+b.urutan||999);
+const tg=t=>D.kirim.filter(o=>o.tanggal===t).sort(urut);
+function barang(o){const L=[];if(o.barang)L.push([o.barang,o.jumlah,o.satuan]);String(o.rincian||'').split(/\n|;/).forEach(x=>{const p=x.split('|').map(y=>y.trim());if(p[0])L.push(p)});return L.map(p=>p[0]+(p[1]?` (${p[1]} ${p[2]||''})`.replace(' )',')'):' (jumlah belum diisi)'))}
+function kendala(){const k=kini(),L=tg(k.hari),R=[];
+  L.forEach(o=>{if(buka(o)){const t=mnt(o.jamTarget),d=mnt(o.jamDikirim);
+    if(t!==null&&!o.tiba&&k.mnt>t)R.push(`${nmP(o)}: lewat jam target ${o.jamTarget} (${nmS(o)})`);
+    if(adaSopir(o)&&d!==null&&!o.jamDiterima&&!o.jamMenuju&&!o.tiba&&k.mnt-d>30)R.push(`${nmP(o)}: ${nmS(o)} belum menerima order sejak ${o.jamDikirim}`)}
+    else if(st(o)==='gagal'||st(o)==='sebagian')R.push(`${nmP(o)}: ${tahap(o)[0].toLowerCase()}${o.catSopir?' – '+o.catSopir:''}`)});
+  return R}
+function ringkas(){const h=kini().hari,k=geser(h,-1),H=tg(h),K=tg(k),n=s=>K.filter(o=>st(o)===s).length,lama=D.kirim.filter(o=>buka(o)&&o.tanggal<h).sort(urut);
+  const P=[],A=kendala(),X=[],ts=H.filter(o=>buka(o)&&!adaSopir(o));
+  if(ts.length)P.push(`${ts.length} order hari ini belum ada sopir: ${ts.map(nmP).join(', ')}.`);
+  const g=K.filter(o=>['gagal','sebagian'].includes(st(o)));if(g.length)P.push(`Tindak lanjut ${g.length} kiriman kemarin yang gagal atau sebagian: ${g.map(nmP).join(', ')}.`);
+  if(lama.length)P.push(`${lama.length} order lama masih berstatus menunggu, tertua ${fT(lama[0].tanggal,1)} (${nmP(lama[0])}). Pastikan: sudah terkirim, dijadwal ulang, atau batal?`);
+  D.jalan.filter(t=>t.tanggal===k&&t.berangkat&&!t.pulang).forEach(t=>A.push(`${t.sopir} belum mencatat jam pulang kemarin.`));
+  if(!H.length)X.push('Belum ada order untuk hari ini.');if(!K.length)X.push('Tidak ada order tercatat untuk kemarin.');
+  const al=H.filter(o=>!o.alamat).length,tl=H.filter(o=>!o.telepon).length,jm=H.filter(o=>!o.jumlah).length;
+  if(al)X.push(`Alamat kosong pada ${al} order hari ini.`);if(tl)X.push(`Nomor telepon kosong pada ${tl} order hari ini.`);if(jm)X.push(`Jumlah barang kosong pada ${jm} order hari ini.`);
+  return{h,k,H,K,n,P,A,X,lama}}
+function teksR(){const r=ringkas(),b=(j,L)=>`${j}\n${L.length?L.map(x=>'- '+x).join('\n'):'- Tidak ada'}`;
+  return[`RANGKUMAN DELIVERY${demo?' (DATA CONTOH)':''}`,fT(r.h),'',b('PERLU KEPUTUSAN',r.P),'',`ANGKA KEMARIN\n- ${r.K.length} order: ${r.n('diterima')} selesai, ${r.n('sebagian')} sebagian, ${r.n('gagal')} gagal, ${r.n('menunggu')} belum selesai`,'',`HARI INI\n- ${r.H.length} order, ${r.H.filter(o=>!buka(o)).length} sudah ada hasil`,'',b('PERHATIAN',r.A),'',b('DATA BELUM TERSEDIA',r.X),'',`Sumber: Daftar Kirim & Perjalanan, dibaca ${D.waktu}`].join('\n')}
+
+/* ---------- tampilan ---------- */
+const tj=o=>o.lat&&o.lng?`${o.lat},${o.lng}`:[o.alamat,o.kota].filter(Boolean).join(', ');
+const peta=o=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(tj(o));
+function kartu(o,utama){const t=tahap(o),B=barang(o),sp=D.peran==='sopir',hp=String(o.telepon||'').replace(/\D/g,'').replace(/^0/,'62');
+  return`<article class="k${utama?' utama':''}"><div class="brs"><div><h4>${sp&&o.urutan?esc(o.urutan)+'. ':''}${esc(nmP(o))}</h4></div><span class="t ${t[1]}">${esc(t[0])}</span></div>
+  <p class="r">${sp?'':esc(nmS(o))+' · '}${esc(fT(o.tanggal,1))}${o.rit?' · rit '+esc(o.rit):''}${o.jamTarget?' · target '+esc(o.jamTarget):''}${/proyek/i.test(o.jenis)?' · proyek + pemasangan':''}</p>
+  <div>${esc(o.alamat||'Alamat belum diisi')}</div>${B.length?`<ul>${B.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="r">Rincian barang belum diisi.</p>'}
+  ${o.catatan?`<p class="r">Catatan: ${esc(o.catatan)}</p>`:''}${o.catSopir?`<p class="r">Dari sopir: ${esc(o.catSopir)}</p>`:''}
+  ${buka(o)&&(sp||utama)?`<div class="tb">${tj(o)?`<a class="b p" target="_blank" rel="noopener" href="${esc(peta(o))}">Buka Maps</a>`:''}${hp.length>8?(demo?'<button class="b" data-a="demohp">Telepon</button><button class="b" data-a="demohp">WhatsApp</button>':`<a class="b" href="tel:+${hp}">Telepon</a><a class="b" target="_blank" rel="noopener" href="https://wa.me/${hp}">WhatsApp</a>`):''}${bukti()}</div>`:''}</article>`}
+const bukti=()=>/^https:\/\//.test(D.appRute||'')?`<a class="b" target="_blank" rel="noopener" href="${esc(D.appRute)}">Isi bukti kirim</a>`:'';
+const kos=t=>`<div class="k">${t}</div>`,daf=(j,L,c='')=>`<h3>${j}</h3><div class="k ${L.length?c:''}">${L.length?`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'Tidak ada.'}</div>`;
+const V={
+ masuk(){return`<h2>Masuk</h2><p class="r">Untuk admin dan sopir. Masukkan PIN dari admin.</p>
+  ${usulUrl?`<div class="wr">Link ini ingin mengganti penghubung data di HP ini. Setujui hanya bila link dikirim oleh admin Anda.<div class="tb"><button class="b" data-a="pakaiurl">Setujui</button><button class="b" data-a="tolakurl">Tolak</button></div></div>`:''}
+  <form id="fm">${S.url?'':`<label for="url">Alamat penghubung</label><input id="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">`}
+  <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off"><div class="tb"><button class="b p l">${muat?'Memeriksa…':'Masuk'}</button></div></form>
+  <h3>Coba dulu dengan data contoh</h3><p class="r">Semua nama dan alamatnya rekaan.</p><div class="tb"><button class="b" data-a="demo" data-v="admin">Contoh admin</button><button class="b" data-a="demo" data-v="sopir">Contoh sopir</button></div>`},
+ pagi(){const r=ringkas(),H=r.H;return`<h2>${kini().mnt<660?'Rangkuman pagi':'Rangkuman hari ini'}</h2><p class="r">${esc(fT(r.h))}</p>
+  ${daf('Perlu keputusan',r.P,'putus')}
+  <h3>Hari ini</h3><div class="a4">${[[H.length,'order'],[H.filter(o=>!buka(o)).length,'ada hasil'],[H.filter(buka).length,'belum'],[new Set(H.filter(adaSopir).map(o=>o.sopirId||o.sopir)).size,'sopir']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <h3>Kemarin</h3><div class="a4">${[[r.n('diterima'),'selesai'],[r.n('sebagian'),'sebagian'],[r.n('gagal'),'gagal'],[r.n('menunggu'),'belum']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  ${daf('Perhatian',r.A)}${daf('Data belum tersedia',r.X)}<div class="tb"><button class="b p l" data-a="bagi">Bagikan rangkuman</button></div>`},
+ kiriman(){const h=kini().hari,F={hariini:['Hari ini',o=>o.tanggal===h],besok:['Besok',o=>o.tanggal===geser(h,1)],lama:['Lama belum selesai',o=>o.tanggal<h&&buka(o)],semua:['Semua',()=>true]};
+  const q=cari.toLowerCase(),L=D.kirim.filter(F[saring][1]).filter(o=>!q||[o.pelanggan,o.alamat,o.sopir,o.barang,o.rincian,o.noSJ,o.kota].join(' ').toLowerCase().includes(q)).sort(urut);if(saring==='semua')L.reverse();
+  return`<h2>Daftar kiriman</h2><div class="pil">${Object.entries(F).map(([k,v])=>`<button data-a="saring" data-v="${k}" aria-pressed="${k===saring}">${v[0]}</button>`).join('')}</div>
+  <input id="cari" type="search" aria-label="Cari kiriman" placeholder="Cari pelanggan, alamat, sopir, barang" value="${esc(cari)}"><p class="r" style="margin-top:10px">${L.length} order${L.length>50?', ditampilkan 50 pertama':''}</p>${L.slice(0,50).map(o=>kartu(o)).join('')||kos('Tidak ada order di bagian ini.')}`},
+ sopir(){const h=kini().hari,G={};tg(h).filter(adaSopir).forEach(o=>(G[o.sopir]??=[]).push(o));const T=D.jalan.filter(t=>t.tanggal===h);T.forEach(t=>G[t.sopir]??=[]);
+  return`<h2>Sopir hari ini</h2><p class="r">${esc(fT(h))}</p>${Object.entries(G).map(([n,L])=>{const s=L.filter(o=>!buka(o)).length,b=L.find(buka),t=T.find(x=>x.sopir===n)||{};
+  return`<article class="k"><div class="brs"><h4>${esc(n)}</h4><b>${s} dari ${L.length}</b></div><div class="bar"><i style="width:${L.length?s/L.length*100:0}%"></i></div><p class="r">Berangkat ${esc(t.berangkat||'belum dicatat')} · pulang ${esc(t.pulang||'belum dicatat')}${L[0]?.kenek?' · kenek '+esc(L[0].kenek):''}</p>${b?`Berikutnya: <b>${esc(nmP(b))}</b>, ${esc(tahap(b)[0].toLowerCase())}`:L.length?'Semua order sudah ada hasil.':'Tidak ada order tercatat.'}</article>`}).join('')||kos('Belum ada sopir yang mendapat order hari ini.')}`},
+ rute(){const L=tg(kini().hari),B=L.filter(buka),s=L.length-B.length,t=B.filter(tj).slice(0,10);
+  const semua=t.length>1?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(tj(t.at(-1)))+'&waypoints='+encodeURIComponent(t.slice(0,-1).map(tj).join('|')):'';
+  return`<h2>${L.length?`${s} dari ${L.length} alamat selesai`:'Belum ada order hari ini'}</h2><p class="r">${esc(fT(kini().hari))}</p>${L.length?`<div class="bar"><i style="width:${s/L.length*100}%"></i></div>`:kos('Bila seharusnya ada, hubungi admin. Order muncul setelah admin memilih nama Anda.')}
+  ${B.length?`<h3>Tujuan berikutnya</h3>${kartu(B[0],1)}${semua?`<a class="b l" target="_blank" rel="noopener" href="${esc(semua)}">Buka semua rute di Maps</a>`:''}`:L.length?kos('Semua alamat sudah selesai. Jangan lupa catat jam pulang di aplikasi Rute Delivery.'):''}
+  ${B.length>1?`<h3>Setelah itu</h3>${B.slice(1).map(o=>kartu(o)).join('')}`:''}${s?`<h3>Sudah ada hasil</h3>${L.filter(o=>!buka(o)).map(o=>kartu(o)).join('')}`:''}`},
+ besok(){const h=kini().hari,L=D.kirim.filter(o=>o.tanggal>h).sort(urut);return`<h2>Jadwal berikutnya</h2><p class="r">Masih bisa berubah dari admin.</p>${L.map(o=>kartu(o)).join('')||kos('Belum ada jadwal setelah hari ini.')}`},
+ tanya(){const Q=D.peran==='admin'?['Apa kendala hari ini?','Siapa belum ada sopir?','Rangkuman kemarin','Kiriman besok','Order lama belum selesai']:['Tujuan berikutnya?','Barang apa saja hari ini?','Berapa alamat lagi?','Jadwal besok'];
+  return`<h2>Tanya asisten</h2><p class="r">Jawaban diambil langsung dari data kiriman, tanpa perkiraan.</p><div class="pil">${Q.map(q=>`<button data-a="q" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div><div aria-live="polite">${chat.map(c=>`<div class="ch ${c[0]}">${esc(c[1])}</div>`).join('')}</div>
+  <form class="ty" id="ft"><input id="tny" aria-label="Pertanyaan" placeholder="Tulis nama pelanggan atau pertanyaan" autocomplete="off"><button class="b p">Tanya</button></form>`},
+ atur(){const L=S.url?location.href.split('#')[0]+'#u='+encodeURIComponent(S.url):'';return`<h2>Pengaturan</h2><div class="k">Masuk sebagai <b>${D.peran==='admin'?'admin':esc(D.nama||D.id)}</b>${demo?' (data contoh)':''}<br><span class="r">Data dibaca ${esc(D.waktu)}</span></div>
+  ${D.peran==='admin'&&!demo&&S.url?`<h3>Bagikan ke HP tim</h3><p class="r">Link ini tidak memuat PIN. Beri tahu PIN setiap orang secara terpisah.</p><button class="b l" data-a="salinlink" data-v="${esc(L)}">Salin link aplikasi</button>`:''}
+  <h3>Keluar</h3><p class="r">PIN dan data kiriman dihapus dari HP ini.</p><button class="b l" data-a="keluar">Keluar</button>`}
+};
+const TAB={admin:[['pagi','Rangkuman'],['kiriman','Kiriman'],['sopir','Sopir'],['tanya','Tanya']],sopir:[['rute','Rute'],['besok','Berikutnya'],['tanya','Tanya']]};
+function tampil(atas){const m=!!D;if(!m)tab='masuk';else if(!tab||tab==='masuk')tab=TAB[D.peran][0][0];
+  $('#jdl').textContent=m&&D.peran==='sopir'?'Halo, '+(D.nama||'Sopir'):'Asisten Kerja Delivery';$('#sub').textContent=m?(muat?'Memperbarui…':demo?'Data contoh':'Data '+D.waktu):'Admin dan sopir';
+  $('#atur').hidden=!m;$('#nav').hidden=!m;
+  $('#isi').innerHTML=(err?`<div class="wr" role="alert">${esc(err)}</div>`:'')+(demo?'<div class="wr demo">Ini data contoh, bukan kiriman sebenarnya.</div>':'')+V[tab]();
+  if(m)$('#nav>div').innerHTML=TAB[D.peran].map(t=>`<button data-a="tab" data-v="${t[0]}"${t[0]===tab?' aria-current="page"':''}>${t[1]}</button>`).join('');
+  if(atas)scrollTo(0,0)}
+
+/* ---------- tanya jawab berbasis aturan ---------- */
+function jawab(q){const s=q.toLowerCase(),h=kini().hari,ad=D.peran==='admin',r=o=>`- ${nmP(o)}${ad?' ('+nmS(o)+')':''}: ${tahap(o)[0].toLowerCase()}${o.alamat?', '+o.alamat:''}`,
+  dl=(j,L)=>L.length?`${j}: ${L.length} order.\n${L.slice(0,12).map(r).join('\n')}${L.length>12?`\n…dan ${L.length-12} lagi di tab Kiriman.`:''}`:`${j}: tidak ada order tercatat.`;
+  if(/harga|stok|bayar|gaji|potongan|diskon|garansi/.test(s))return'Saya belum punya informasi itu. Silakan hubungi admin.';
+  if(ad&&/belum ada sopir|tanpa sopir/.test(s))return dl('Belum ada sopir hari ini',tg(h).filter(o=>buka(o)&&!adaSopir(o)));
+  if(ad&&/kendala|masalah|telat|terlambat/.test(s)){const K=kendala();return K.length?`Kendala hari ini:\n${K.map(x=>'- '+x).join('\n')}`:'Belum ada kendala yang tercatat hari ini.'}
+  if(ad&&/lama|tertunda|menggantung/.test(s))return dl('Order lama belum selesai',D.kirim.filter(o=>o.tanggal<h&&buka(o)).sort(urut));
+  if(!ad&&/berikut|selanjutnya|tujuan/.test(s)){const o=tg(h).find(buka);return o?`Tujuan berikutnya: ${nmP(o)}.\n${o.alamat||'Alamat belum diisi, tanyakan ke admin.'}\nBarang: ${barang(o).join(', ')||'belum diisi'}`:'Tidak ada tujuan tersisa hari ini.'}
+  if(!ad&&/barang|muat/.test(s)){const L=tg(h).filter(buka);return L.length?L.map(o=>`${nmP(o)}: ${barang(o).join(', ')||'rincian belum diisi'}`).join('\n'):'Tidak ada barang tersisa untuk diantar hari ini.'}
+  if(/berapa|sisa|lagi/.test(s)&&!/kemarin|besok/.test(s)){const L=tg(h),b=L.filter(buka).length;return`Hari ini ${L.length} order: ${L.length-b} sudah ada hasil, ${b} belum.`}
+  if(/kemarin/.test(s))return dl('Kemarin',tg(geser(h,-1)));if(/besok/.test(s))return dl('Besok',tg(geser(h,1)));if(/hari ini/.test(s))return dl('Hari ini',tg(h));
+  const buang=/^(yang|untuk|dari|dengan|sudah|belum|mana|siapa|status|order|kiriman|pelanggan|alamat|bapak|apakah|sampai|dimana|kirim|sopir)$/,w=s.split(/[^\p{L}\p{N}.-]+/u).filter(x=>x.length>2&&!buang.test(x));
+  const L=w.length?D.kirim.filter(o=>{const t=[o.pelanggan,o.sopir,o.alamat,o.kota,o.barang,o.rincian,o.noSJ].join(' ').toLowerCase();return w.every(x=>t.includes(x))}).sort(urut).reverse():[];
+  return L.length?`Ditemukan ${L.length} order:\n${L.slice(0,8).map(o=>r(o)+' ('+fT(o.tanggal,1)+')').join('\n')}`:'Saya belum punya informasi itu. Coba tulis nama pelanggan atau sopir, atau hubungi admin.'}
+
+/* ---------- sambungan ---------- */
+async function ambil(){if(demo||!S.url||!S.pin||muat)return;const pin=S.pin;muat=true;if(D)$('#sub').textContent='Memperbarui…';
+  try{const c=new AbortController(),w=setTimeout(()=>c.abort(),30000),x=await fetch(S.url,{method:'POST',body:JSON.stringify({pin}),signal:c.signal});clearTimeout(w);const j=await x.json();
+    if(demo||S.pin!==pin)return;
+    if(!j.ok){err=j.galat||'Data belum bisa dibaca.';if(/^PIN/.test(err)){S.pin='';S.data=D=null;simpan()}}else{err='';D=S.data=j;simpan()}}
+  catch(e){err=D?`Tidak tersambung. Yang tampil adalah data ${D.waktu}.`:'Tidak tersambung. Periksa internet atau alamat penghubung.'}
+  finally{muat=false;const f=document.activeElement;if(f&&f.tagName==='INPUT'&&D&&tab!=='masuk')$('#sub').textContent='Data '+D.waktu;else tampil()}}
+async function salin(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const b=document.execCommand('copy');a.remove();toast(b?ok:'Belum bisa menyalin di browser ini.')}}
+const tanya=q=>{if(!q)return;chat.push(['s',q],['a',jawab(q)]);chat=chat.slice(-20);tampil();$('#ft').scrollIntoView({block:'end'})};
+const A={tab(v){tab=v;err='';tampil(1)},atur(){tab='atur';tampil(1)},saring(v){saring=v;tampil()},q:tanya,
+  demo(v){demo=true;D=contoh(v);chat=[];err='';tab='';tampil(1)},demohp(){toast('Pada data asli, tombol ini langsung membuka telepon atau WhatsApp.')},
+  async bagi(){const t=teksR();if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}salin(t,'Rangkuman disalin.')},salinlink(v){salin(v,'Link disalin.')},
+  keluar(){if(!demo){S.pin='';S.data=null;simpan()}demo=false;D=null;chat=[];err='';tab='';cari='';saring='hariini';tampil(1)},
+  pakaiurl(){S={url:usulUrl,pin:'',data:null};usulUrl='';simpan();tampil()},tolakurl(){usulUrl='';D=S.data;tab='';tampil()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ft')return tanya($('#tny').value.trim());
+  const u=$('#url')?.value.trim();if(u!==undefined){if(!urlOk(u)){err='Alamat penghubung harus berawalan https://script.google.com/macros/s/ dan berakhiran /exec.';return tampil()}S.url=u}
+  const p=$('#pin').value.trim();if(p.length<6){err='PIN minimal 6 angka.';return tampil()}S.pin=p;simpan();err='';$('#fm button').textContent='Memeriksa…';ambil()});
+document.addEventListener('input',e=>{if(e.target.id!=='cari')return;cari=e.target.value;const p=e.target.selectionStart;tampil();const c=$('#cari');c.focus();c.setSelectionRange(p,p)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ambil()});setInterval(()=>{if(!document.hidden)ambil()},120000);
+
+/* ---------- data contoh (rekaan) ---------- */
+function contoh(p){const h=kini().hari,k=geser(h,-1),b=geser(h,1),o=(tanggal,urutan,sopir,pelanggan,alamat,barang,jumlah,satuan,x={})=>({id:'c'+Math.random(),tanggal,urutan:String(urutan),sopirId:sopir,sopir,kenek:sopir?'Contoh Kenek':'',pelanggan,alamat,kota:'Kota Bandung',barang,jumlah:String(jumlah),satuan,rit:'1',jenis:'kirim',telepon:'081000000000',...x});
+  const L=[o(h,1,'Sopir A','Ibu Contoh Satu','Jl. Contoh Melati 1','Wallboard motif contoh',12,'lembar',{jamDikirim:'07:40',jamDiterima:'07:45',tiba:'09:10',jamSelesai:'09:30',status:'diterima'}),
+   o(h,2,'Sopir A','Bapak Contoh Dua','Jl. Contoh Mawar 2','Plafon PVC contoh',30,'lembar',{jamDikirim:'07:40',jamDiterima:'07:45',jamMenuju:'09:40',rincian:'List contoh | 10 | batang'}),
+   o(h,3,'Sopir A','Toko Contoh Tiga','Jl. Contoh Kenanga 3','WPC panel contoh',20,'batang',{jamDikirim:'07:40',jamDiterima:'07:45',catatan:'Telepon sebelum tiba'}),
+   o(h,1,'Sopir B','Ibu Contoh Empat','Jl. Contoh Dahlia 4','List contoh',15,'batang',{jamDikirim:'08:00',jamDiterima:'08:05',tiba:'09:00',status:'sebagian',catSopir:'2 batang patah'}),
+   o(h,'','','Bapak Contoh Lima','','Wallboard motif contoh','','lembar',{telepon:''}),
+   o(k,1,'Sopir A','Ibu Contoh Enam','Jl. Contoh Anggrek 6','Plafon PVC contoh',25,'lembar',{status:'diterima'}),o(k,2,'Sopir A','Bapak Contoh Tujuh','Jl. Contoh Teratai 7','WPC panel contoh',8,'batang',{status:'gagal',catSopir:'Rumah kosong'}),
+   o(geser(h,-9),1,'Sopir B','Bapak Contoh Delapan','Jl. Contoh Cempaka 8','List contoh',6,'batang'),o(b,1,'Sopir A','Ibu Contoh Sembilan','Jl. Contoh Flamboyan 9','Wallboard motif contoh',18,'lembar')];
+  const J=[{tanggal:h,sopirId:'Sopir A',sopir:'Sopir A',berangkat:'08:15',pulang:''},{tanggal:k,sopirId:'Sopir A',sopir:'Sopir A',berangkat:'08:30',pulang:''}];
+  return{ok:true,peran:p,id:p==='sopir'?'Sopir A':'',nama:'Sopir A',hari:h,waktu:h+' '+kini().jam,appRute:'',kirim:p==='sopir'?L.filter(x=>x.sopirId==='Sopir A'&&x.tanggal>=k):L,jalan:J}}
+
+const u0=/[#&]u=([^&]+)/.exec(location.hash);if(u0){let u='';try{u=decodeURIComponent(u0[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);
+  if(urlOk(u)&&u!==S.url){if(S.url){usulUrl=u;D=null}else{S.url=u;simpan()}}}
+tampil();if(!usulUrl)ambil();
+</script></body></html>
