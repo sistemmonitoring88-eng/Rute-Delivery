@@ -1342,9 +1342,10 @@ async function pulihkanMasterDariOrder(){
   s.sopir=ids.map(id=>Object.assign({hp:'',jenis:'semua',wilayah:'',maks:10,maksRit:2},isDemoMaster(s)?{}:old(id),{id,nama:sp[id].nama,armadaId:sp[id].armadaId||'',kenekId:sp[id].kenekId||''}));
   s.armada=Object.keys(ar).map(id=>({id,plat:ar[id],jenis:'',kapasitas:'',muatMaks:0,satuanMuat:'lembar'}));
   s.kenek=Object.keys(kn).map(id=>({id,nama:kn[id],hp:''}));
+  const tims=[...new Set(rows.map(r=>txt(r.pTim)).filter(t=>t&&!/contoh/i.test(t)))];if(tims.length)s.tim=tims.map((nm,i)=>({id:'t'+(i+1),nama:nm,ketua:'',hp:''}));else if((s.tim||[]).every(t=>/contoh/i.test(t.nama||'')))s.tim=[];
   if(/contoh/i.test((s.gudang||{}).nama||''))s.gudang=Object.assign({},s.gudang,{nama:'Gudang'});
   save();const t=await pushMaster();render();
-  toast('Data master dipulihkan dari riwayat order: '+s.sopir.length+' sopir, '+s.armada.length+' armada, '+s.kenek.length+' kenek'+(t?' dan disimpan ke Google Sheets.':'. Belum terkirim, coba Simpan di Data Master.')+' Periksa nomor HP, wilayah, dan alamat gudang di Data Master.')}
+  toast('Data master dipulihkan dari riwayat order: '+s.sopir.length+' sopir, '+s.armada.length+' armada, '+s.kenek.length+' kenek, '+(s.tim||[]).length+' tim assembling'+(t?' dan disimpan ke Google Sheets.':'. Belum terkirim, coba Simpan di Data Master.')+' Periksa nomor HP, wilayah, dan alamat gudang di Data Master.')}
 // ===== SUMBER DATA = GOOGLE SHEETS (perangkat tidak bergantung pada komputer lain) =====
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1jgHBx0LgbcQ3oEf33xfzWeDGNKvhw3xXW9rCtZ_AGRo/edit';
 let sinkronSedang=false;
