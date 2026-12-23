@@ -1329,7 +1329,22 @@ function aturOtomatis(date){
   save();return n;
 }
 async function aturDanKirim(date,quiet){const n=aturOtomatis(date);await kirimKeSopir(date,true);if(!quiet)toast((n?'Asisten mengatur '+n+' order sesuai aturan sopir & armada, menyusun rute, dan mengirimnya.':'Tidak ada order yang bisa diatur.')+(lastSkip.length?' '+lastSkip.length+' order tidak cocok dengan aturan sopir mana pun: atur manual.':''));return n}
-async function pushMaster(){if(!URLGS())return false;const m=Object.assign({},S());lsSet('rdbk_mdirty','1');try{await post({jenis:'master',master:m});localStorage.removeItem('rdbk_mdirty');return true}catch(e){return false}}
+const isDemoMaster=m=>!!m&&Array.isArray(m.sopir)&&(m.sopir.length===0||m.sopir.every(sp=>/contoh/i.test(sp.nama||'')));
+async function pushMaster(){if(!URLGS())return false;if(isDemoMaster(S())){localStorage.removeItem('rdbk_mdirty');return false}const m=Object.assign({},S());lsSet('rdbk_mdirty','1');try{await post({jenis:'master',master:m});localStorage.removeItem('rdbk_mdirty');return true}catch(e){return false}}
+async function pulihkanMasterDariOrder(){
+  if(!URLGS())return toast('Belum tersambung ke Google Sheets.');toast('Membaca riwayat order di Google Sheets…');
+  pulling=true;const j=await pull('dari=2026-01-01&sampai='+addDays(today(),30));pulling=false;if(!j)return toast(GAGAL_AMBIL);
+  const ok=v=>v&&!/^imp-/.test(v),rows=j.orders.slice().sort((a,b)=>txt(a.tanggal).localeCompare(txt(b.tanggal))),sp={},ar={},kn={};
+  rows.forEach(r=>{const sid=txt(r.sopirId),nm=txt(r.sopir);if(ok(sid)&&nm&&!/tidak dikenal|contoh/i.test(nm))sp[sid]=Object.assign(sp[sid]||{},{nama:nm},ok(txt(r.armadaId))?{armadaId:txt(r.armadaId)}:{},ok(txt(r.kenekId))&&txt(r.kenekId)!=='-'?{kenekId:txt(r.kenekId)}:{});
+    if(ok(txt(r.armadaId))&&txt(r.armada)&&txt(r.armada)!=='–')ar[txt(r.armadaId)]=txt(r.armada);if(ok(txt(r.kenekId))&&txt(r.kenekId)!=='-'&&txt(r.kenek))kn[txt(r.kenekId)]=txt(r.kenek)});
+  const ids=Object.keys(sp);if(!ids.length)return toast('Riwayat order belum berisi nama sopir yang bisa dipakai.');
+  const s=S(),old=x=>(s.sopir||[]).find(o=>o.id===x)||{};
+  s.sopir=ids.map(id=>Object.assign({hp:'',jenis:'semua',wilayah:'',maks:10,maksRit:2},isDemoMaster(s)?{}:old(id),{id,nama:sp[id].nama,armadaId:sp[id].armadaId||'',kenekId:sp[id].kenekId||''}));
+  s.armada=Object.keys(ar).map(id=>({id,plat:ar[id],jenis:'',kapasitas:'',muatMaks:0,satuanMuat:'lembar'}));
+  s.kenek=Object.keys(kn).map(id=>({id,nama:kn[id],hp:''}));
+  if(/contoh/i.test((s.gudang||{}).nama||''))s.gudang=Object.assign({},s.gudang,{nama:'Gudang'});
+  save();const t=await pushMaster();render();
+  toast('Data master dipulihkan dari riwayat order: '+s.sopir.length+' sopir, '+s.armada.length+' armada, '+s.kenek.length+' kenek'+(t?' dan disimpan ke Google Sheets.':'. Belum terkirim, coba Simpan di Data Master.')+' Periksa nomor HP, wilayah, dan alamat gudang di Data Master.')}
 // ===== SUMBER DATA = GOOGLE SHEETS (perangkat tidak bergantung pada komputer lain) =====
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1jgHBx0LgbcQ3oEf33xfzWeDGNKvhw3xXW9rCtZ_AGRo/edit';
 let sinkronSedang=false;
@@ -1338,7 +1353,7 @@ async function sinkronPenuh(paksa){
   try{
     // 1) data master dari Google Sheets (kecuali ada perubahan master di perangkat ini yang belum terkirim)
     if(lsGet('rdbk_mdirty')==='1')await pushMaster();
-    else{try{const r=await fetch(URLGS()+(URLGS().includes('?')?'&':'?')+'master=1',{cache:'no-store'});const j=await r.json();if(j.master&&Array.isArray(j.master.sopir)){const url=URLGS();D.settings=sanitizeMaster(j.master);D.settings.scriptUrl=url}}catch(e){}}
+    else{try{const r=await fetch(URLGS()+(URLGS().includes('?')?'&':'?')+'master=1',{cache:'no-store'});const j=await r.json();if(j.master&&Array.isArray(j.master.sopir)){if(isDemoMaster(j.master)&&!isDemoMaster(S()))await pushMaster();else{const url=URLGS();D.settings=sanitizeMaster(j.master);D.settings.scriptUrl=url}}}catch(e){}}
     // 2) kirim dulu perubahan order yang belum tersimpan
     if(belumTersimpan().length)await simpanOtomatis();
     // 3) order & perjalanan 45 hari ke belakang s/d 14 hari ke depan
@@ -1378,6 +1393,7 @@ async function ambilMaster(dariLink){
   if(!URLGS())return toast('Isi URL penghubung dulu.');
   try{const r=await fetch(URLGS()+(URLGS().includes('?')?'&':'?')+'master=1',{cache:'no-store'});const j=await r.json();
     if(!j.master||!Array.isArray(j.master.sopir)){toast('Data master belum dikirim dari komputer admin (Data Master → Simpan).');return}
+    if(isDemoMaster(j.master)&&!isDemoMaster(S())){await pushMaster();toast('Data master di Google Sheets masih data contoh. Data master asli dari perangkat ini dikirim untuk memulihkannya.');if(mode==='sopir')doPullSopir(true);return}
     const url=URLGS();D.settings=sanitizeMaster(j.master);D.settings.scriptUrl=url;
     if(dariLink&&D.orders.some(o=>o.contoh||/contoh/i.test(o.pelanggan))){D.orders=D.orders.filter(o=>!(o.contoh||/contoh/i.test(o.pelanggan)));D.trips={}}
     save();render();toast('Data master diambil dari kantor.'+(dariLink?' Perangkat ini siap dipakai.':''));if(mode==='sopir')doPullSopir(true);else if(dariLink&&mode!=='order')doPullAdmin(true)}
@@ -1522,10 +1538,12 @@ const PJ_SARAN={
  rekap:'Rekap otomatis per jam tidak berjalan. Periksa jadwal (fungsi pasangJadwalMonitoring) dan deployment versi terbaru.',
  memori:'Penyimpanan browser penuh. Unduh cadangan, lalu hapus data lama atau foto yang sudah terkirim.',
  putus:'Aplikasi tidak bisa menghubungi Google Sheets. Periksa sinyal atau URL penghubung.',
- belumPulang:'Sopir berangkat lebih dari 10 jam dan belum mencatat pulang.'};
+ belumPulang:'Sopir berangkat lebih dari 10 jam dan belum mencatat pulang.',
+ masterContoh:'Jangan menekan Simpan di Data Master pada perangkat yang masih berisi data contoh. Aplikasi sekarang menolak mengirim data contoh ke Google Sheets.'};
 function anomali(){
   const A=[],T=today(),now=nowMin(),add=(lv,kode,judul,detail,aksi)=>A.push({lv,kode,judul,detail,aksi:aksi||null});
   if(!storeOK)add('merah','memori','Penyimpanan browser penuh','Perubahan bisa hilang saat halaman ditutup.');
+  if(URLGS()&&isDemoMaster(S()))add('merah','masterContoh','Data master masih data contoh (Sopir A/B)','Sopir, armada, dan kenek asli belum terbaca. Buka aplikasi di komputer lama atau HP sopir yang masih menampilkan nama sopir asli (datanya akan dikirim otomatis), atau pulihkan dari riwayat order di Google Sheets.',{act:'pj-pulih-master',l:'Pulihkan dari riwayat order'});
   if(URLGS()){
     const B=belumTersimpan();if(B.length)add(phGagal?'merah':'kuning','sinkron',B.length+' order belum tersimpan di Google Sheets',B.slice(0,6).map(o=>o.pelanggan+' ('+fmtD(o.tanggal)+')').join(', ')+(B.length>6?' …':'')+'. Selama belum tersimpan, order hanya ada di perangkat ini dan bisa hilang.',{act:'pj-sinkron',l:'Simpan ke Google Sheets sekarang'});
     if(SRV.err)add('kuning','putus','Google Sheets tidak bisa dihubungi','Terakhir dicoba pukul '+SRV.waktu+'.',{act:'pj-cek',l:'Coba lagi'});
@@ -1550,7 +1568,7 @@ function waSopir(sid,teks){const sp=sopirById(sid);if(!sp)return null;const hp=S
 // catatan pola: kode anomali per hari (14 hari) untuk melihat yang sering berulang
 const PJL_K='rdbk_pola';function penjagaCatat(){if(mode!=='admin'&&mode!=='layar')return;let P={};try{P=JSON.parse(lsGet(PJL_K)||'{}')}catch(e){}const T=today();P[T]=P[T]||{};anomali().filter(a=>a.lv!=='info'||a.kode==='tanpaTitik'||a.kode==='dobel').forEach(a=>{P[T][a.kode]=(P[T][a.kode]||0)+1});Object.keys(P).filter(d=>d<addDays(T,-14)).forEach(d=>delete P[d]);lsSet(PJL_K,JSON.stringify(P))}
 function polaBerulang(){let P={};try{P=JSON.parse(lsGet(PJL_K)||'{}')}catch(e){}const hari={};Object.entries(P).forEach(([d,m])=>Object.keys(m).forEach(k=>{(hari[k]=hari[k]||new Set()).add(d)}));return Object.entries(hari).map(([k,set])=>({kode:k,hari:set.size,tgl:[...set].sort()})).sort((a,b)=>b.hari-a.hari)}
-const PJ_NAMA={sinkron:'Order belum tersimpan ke Google Sheets',server:'Deployment Google Sheets belum versi baru',belumKirim:'Order belum dikirim ke HP sopir',berangkatKosong:'Sopir berangkat tanpa order',tanpaSopir:'Order belum punya sopir',belumDiterima:'Order lama belum diterima sopir',telat:'Jam target lewat',sisa:'Order hari sebelumnya belum selesai',tanpaTitik:'Order tanpa titik lokasi',dobel:'Order dobel',rekap:'Rekap per jam tidak berjalan',memori:'Penyimpanan browser penuh',putus:'Google Sheets tidak bisa dihubungi',belumPulang:'Sopir belum catat pulang'};
+const PJ_NAMA={masterContoh:'Data master masih data contoh',sinkron:'Order belum tersimpan ke Google Sheets',server:'Deployment Google Sheets belum versi baru',belumKirim:'Order belum dikirim ke HP sopir',berangkatKosong:'Sopir berangkat tanpa order',tanpaSopir:'Order belum punya sopir',belumDiterima:'Order lama belum diterima sopir',telat:'Jam target lewat',sisa:'Order hari sebelumnya belum selesai',tanpaTitik:'Order tanpa titik lokasi',dobel:'Order dobel',rekap:'Rekap per jam tidak berjalan',memori:'Penyimpanan browser penuh',putus:'Google Sheets tidak bisa dihubungi',belumPulang:'Sopir belum catat pulang'};
 function vPenjaga(){
   if(!SRV.waktu&&URLGS())setTimeout(cekServer,0);
   const A=anomali(),n=lv=>A.filter(a=>a.lv===lv).length,P=polaBerulang(),warna={merah:'#b42318',kuning:'#b7791f',info:'#2563eb'},label={merah:'Penting',kuning:'Perlu dicek',info:'Info'};
@@ -2726,6 +2744,7 @@ document.addEventListener('click',async e=>{
   case 'so-reset':ask('Kosongkan form?','Isian dan foto di form ini dihapus.',()=>{SO=soBaru(SO);soInfo='';soSimpan();render()});break;
   case 'mon-sekarang':perbaruiMonitorSekarang();break;
   case 'pj-sinkron':simpanOtomatis(true);break;
+  case 'pj-pulih-master':ask('Pulihkan data master?','Daftar sopir, armada, dan kenek disusun dari riwayat order di Google Sheets (nama dan kode yang pernah dipakai). Nomor HP, wilayah, dan kuota perlu dicek lagi setelahnya.',()=>pulihkanMasterDariOrder());break;
   case 'muat-ulang-sheets':ask('Muat ulang dari Google Sheets?','Data di perangkat ini diganti dengan data dari Google Sheets. Order yang belum tersimpan dikirim dulu ke Google Sheets, jadi tidak ada yang hilang.',()=>{toast('Memuat semua data dari Google Sheets…');sinkronPenuh(true)});break;
   case 'pj-cek':cekServer();if(URLGS())doPullAdmin(true);toast('Memeriksa ulang…');break;
   case 'pj-tgl':tgl=b.dataset.v;page='kirim';setHash(page);render();doPullAdmin(true);break;
